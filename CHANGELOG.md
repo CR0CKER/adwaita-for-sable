@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.12 (2027-01-01)
 
 - Pointing at or dragging a panel's edge shows no accent line, only the resize pointer, as in GNOME's
   own apps. A handle reached with the keyboard still shows one.
