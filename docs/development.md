@@ -82,7 +82,17 @@ running app; re-check it after Sable updates.
   (`--sidebar-footer-height`, 4.625rem). Stock Sable rules the bar off with a top border; here the bar
   continues the room list, so the handle is extended to the window's bottom (0.4.10). The bar is
   positioned (for its `::before`), so the handle needs `z-index: 1`, or the bar covers its left half
-  (x 300–304 of 300–308).
+  (x 300–304 of 300–308). Sable 26.12.5 moved the handle to `.desktop-navigation` itself, full height,
+  so the rule only serves older versions. It uses a child combinator: as a descendant selector it
+  also matched the space banner's handle (`.room-banner .resize-handle`) and pushed it out.
+- **Tool bar icons are centred unless there's an alert.** Sable renders `.alert-tool` (updates, tasks,
+  warnings) as the first child of `.desktop-tool-actions` only while something is pending, so
+  `:not(:has(> .alert-tool))` tells the two states apart. With it the group keeps Sable's place.
+- **Resizing shows a 1px line, not the handle.** Sable fills the handle's 8px grab area with the
+  accent on hover, drag and keyboard focus. The theme drops that fill and colours the panel's own
+  border through `:has(> .resize-handle:is(…))`, so the line sits on the edge and snaps to device
+  pixels, and `.widgets-panel`, which clips half its handle, works too. The handles that aren't on a
+  panel's border (space banner, call stage, emoji board) keep Sable's look.
 - **States.** Hover, active and selected are GTK's `alpha(currentColor, x)` tints, translucent so
   they read the same on every surface. Sidebar selection is neutral (10%), never the accent.
   A hovered timeline message gets libadwaita's activatable-card lift (3%) on a 12px box inset 8px,

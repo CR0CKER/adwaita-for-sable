@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.11 (2027-01-01)
+
+- The icons at the bottom of the room list (search, inbox, settings) are centred under it. While
+  Sable shows its alert button there (an update, for example), they move back to the right.
+- Resizing a panel (room list, members, threads, search, media, widgets, call chat) shows a 1px
+  accent line on the panel's edge instead of an 8px bar. The area you can grab is as wide as before.
+- A space banner's resize handle is back at the banner's bottom edge: 0.4.10's rule for the room
+  list's handle also caught it and pushed it out of the banner.
+
 ## 0.4.10 (2026-11-25)
 
 - The room list's resize handle runs down to the bottom of the window. It stopped above the bottom

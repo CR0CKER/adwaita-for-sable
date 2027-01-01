@@ -71,15 +71,40 @@ class GeneratedTheme(unittest.TestCase):
         # tool bar. The theme joins that bar to the room list (no top
         # border), so the handle looked cut short and its lower part could
         # not be dragged. The bar is positioned (relative), so the handle
-        # needs a z-index to stay on top of it.
+        # needs a z-index to stay on top of it. Child combinator: the space
+        # banner's own handle is a deeper descendant, and a descendant
+        # selector pushed it out of the banner.
         m = re.search(
-            r"body\.sable-remote-theme \.desktop-navigation-main \.resize-handle \{([^}]*)\}",
+            r"body\.sable-remote-theme \.desktop-navigation-main > \.resize-handle \{([^}]*)\}",
             STRUCTURE,
         )
         self.assertIsNotNone(m)
         self.assertIn("bottom: calc(-1 * var(--sidebar-footer-height));", m.group(1))
         self.assertIn("height: auto;", m.group(1))
         self.assertIn("z-index: 1;", m.group(1))
+
+    def test_panel_resize_handle_shows_as_the_panel_border(self):
+        # Sable fills the whole 8px grab area with the accent on hover. The
+        # theme drops that fill and colours the panel's own 1px border.
+        active = r":is\(:hover, \.dragging, :focus-visible\)"
+        panels = r":is\(\.side-panel, \.members-drawer, \.widgets-panel, \.voice-chat\)"
+        self.assertRegex(
+            STRUCTURE,
+            r":is\(\.desktop-navigation, \.desktop-navigation-main, \.side-panel, \.members-drawer,"
+            r" \.widgets-panel, \.voice-chat\) > \.resize-handle" + active + r" \{\s*background: none;",
+        )
+        self.assertRegex(
+            STRUCTURE,
+            panels + r":has\(> \.resize-handle" + active + r"\)[^{}]*\{\s*border-color: var\(--primary-main\);",
+        )
+
+    def test_tool_bar_icons_centre_only_without_an_alert_button(self):
+        # Sable adds .alert-tool (updates, tasks, warnings) to the group only
+        # while something is pending; then the group keeps Sable's place.
+        self.assertRegex(
+            STRUCTURE,
+            r"\.desktop-tool-actions:not\(:has\(> \.alert-tool\)\) \{[^}]*justify-content: center;",
+        )
 
     def test_committed_dist_matches_the_sources(self):
         for mode, css in self.css.items():

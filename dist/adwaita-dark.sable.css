@@ -3,7 +3,7 @@
 id: adwaita-dark
 name: Adwaita Dark
 author: CR0CKER
-description: GNOME's Adwaita, laid out like GNOME Files (yellow accent). v0.4.10
+description: GNOME's Adwaita, laid out like GNOME Files (yellow accent). v0.4.11
 kind: dark
 contrast: low
 tags: dark, gnome, adwaita
@@ -197,15 +197,28 @@ body.sable-remote-theme :is(.room-nav, .desktop-tools) {
 }
 body.sable-remote-theme .desktop-tools { border-top: 0; }
 body.sable-remote-theme .rail-separator { background: var(--adw-border); }
-/* Sable's room-list resize handle fills .desktop-navigation-main, which ends
-   above the tool bar. Stock Sable rules that bar off; here it continues the
+/* In older Sable, the room-list resize handle fills .desktop-navigation-main,
+   which ends above the tool bar (26.12.5 has it full height, a child of
+   .desktop-navigation). Stock Sable rules that bar off; here it continues the
    room list, so the handle looked cut short and its lower part couldn't be
    dragged. Run it down through the bar; the bar is positioned, so lift the
-   handle above it. */
-body.sable-remote-theme .desktop-navigation-main .resize-handle {
+   handle above it. Child combinator: the space banner's own handle is a
+   deeper descendant. */
+body.sable-remote-theme .desktop-navigation-main > .resize-handle {
   height: auto;
   bottom: calc(-1 * var(--sidebar-footer-height));
   z-index: 1;
+}
+/* Resizing a panel: Sable fills the handle's whole 8px grab area with the
+   accent. Keep the area, but show it as the panel's own 1px border turning
+   accent (after Sable's own hover delay). */
+body.sable-remote-theme :is(.desktop-navigation, .desktop-navigation-main, .side-panel, .members-drawer, .widgets-panel, .voice-chat) > .resize-handle:is(:hover, .dragging, :focus-visible) {
+  background: none;
+}
+body.sable-remote-theme :is(.side-panel, .members-drawer, .widgets-panel, .voice-chat):has(> .resize-handle:is(:hover, .dragging, :focus-visible)),
+body.sable-remote-theme .desktop-navigation:has(> .resize-handle:is(:hover, .dragging, :focus-visible), > .desktop-navigation-main > .resize-handle:is(:hover, .dragging, :focus-visible)) :is(.room-nav, .desktop-tools) {
+  border-color: var(--primary-main);
+  transition: border-color 0s var(--motion-normal);
 }
 
 /* Rail tiles: flat 9px buttons; the selected one gets the sidebar's selection
@@ -666,6 +679,17 @@ body.sable-remote-theme .desktop-tools::before {
   box-sizing: border-box;
   border-right: 1px solid var(--adw-sidebar-border);
   pointer-events: none;
+}
+/* Search, Inbox and Settings: centred under the room list. Sable puts its
+   alert button (an update, say) in front of them while something is pending;
+   then they keep Sable's place at the end. The free space ends at the bar's
+   padding, so shift by half of that to the room list's own centre (a margin
+   would make a narrow bar wrap sooner). */
+body.sable-remote-theme .desktop-tool-actions:not(:has(> .alert-tool)) {
+  flex: 1 1 auto;
+  justify-content: center;
+  position: relative;
+  inset-inline-start: calc(var(--space-300) / 2);
 }
 
 /* ---- Scrollbars: GTK overlay indicators -----------------------------------
