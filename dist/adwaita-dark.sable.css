@@ -209,16 +209,16 @@ body.sable-remote-theme .desktop-navigation-main > .resize-handle {
   bottom: calc(-1 * var(--sidebar-footer-height));
   z-index: 1;
 }
-/* Resizing a panel: Sable fills the handle's whole 8px grab area with the
-   accent. Keep the area, but show it as the panel's own 1px border turning
-   accent (after Sable's own hover delay). */
-body.sable-remote-theme :is(.desktop-navigation, .desktop-navigation-main, .side-panel, .members-drawer, .widgets-panel, .voice-chat) > .resize-handle:is(:hover, .dragging, :focus-visible) {
+/* Resizing shows only the resize pointer, as GNOME's panes do: Sable fills a
+   handle's whole 8px grab area with the accent. Keyboard focus has no pointer
+   to show where it is, so there the panel's own 1px border turns accent. */
+body.sable-remote-theme .resize-handle:is(:hover, .dragging):not(:focus-visible),
+body.sable-remote-theme :is(.desktop-navigation, .desktop-navigation-main, .side-panel, .members-drawer, .widgets-panel, .voice-chat) > .resize-handle:focus-visible {
   background: none;
 }
-body.sable-remote-theme :is(.side-panel, .members-drawer, .widgets-panel, .voice-chat):has(> .resize-handle:is(:hover, .dragging, :focus-visible)),
-body.sable-remote-theme .desktop-navigation:has(> .resize-handle:is(:hover, .dragging, :focus-visible), > .desktop-navigation-main > .resize-handle:is(:hover, .dragging, :focus-visible)) :is(.room-nav, .desktop-tools) {
+body.sable-remote-theme :is(.side-panel, .members-drawer, .widgets-panel, .voice-chat):has(> .resize-handle:focus-visible),
+body.sable-remote-theme .desktop-navigation:has(> .resize-handle:focus-visible, > .desktop-navigation-main > .resize-handle:focus-visible) :is(.room-nav, .desktop-tools) {
   border-color: var(--primary-main);
-  transition: border-color 0s var(--motion-normal);
 }
 
 /* Rail tiles: flat 9px buttons; the selected one gets the sidebar's selection

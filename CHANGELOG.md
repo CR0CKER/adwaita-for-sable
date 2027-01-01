@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Pointing at or dragging a panel's edge shows no accent line, only the resize pointer, as in GNOME's
+  own apps. A handle reached with the keyboard still shows one.
+
 ## 0.4.11 (2027-01-01)
 
 - The icons at the bottom of the room list (search, inbox, settings) are centred under it. While

@@ -83,20 +83,22 @@ class GeneratedTheme(unittest.TestCase):
         self.assertIn("height: auto;", m.group(1))
         self.assertIn("z-index: 1;", m.group(1))
 
-    def test_panel_resize_handle_shows_as_the_panel_border(self):
-        # Sable fills the whole 8px grab area with the accent on hover. The
-        # theme drops that fill and colours the panel's own 1px border.
-        active = r":is\(:hover, \.dragging, :focus-visible\)"
-        panels = r":is\(\.side-panel, \.members-drawer, \.widgets-panel, \.voice-chat\)"
+    def test_resizing_a_panel_shows_no_line(self):
+        # GNOME's panes show only the resize pointer. Sable fills every handle
+        # with the accent on hover, drag and focus; the theme drops the fill.
         self.assertRegex(
             STRUCTURE,
-            r":is\(\.desktop-navigation, \.desktop-navigation-main, \.side-panel, \.members-drawer,"
-            r" \.widgets-panel, \.voice-chat\) > \.resize-handle" + active + r" \{\s*background: none;",
+            r"body\.sable-remote-theme \.resize-handle:is\(:hover, \.dragging\)[^{}]*\{\s*background: none;",
         )
-        self.assertRegex(
-            STRUCTURE,
-            panels + r":has\(> \.resize-handle" + active + r"\)[^{}]*\{\s*border-color: var\(--primary-main\);",
-        )
+        # The accent border marks a panel's handle under keyboard focus only.
+        accent = [
+            selector for selector, body in re.findall(r"([^{}]*)\{([^{}]*)\}", STRUCTURE)
+            if ".resize-handle" in selector and "--primary-main" in body
+        ]
+        self.assertEqual(len(accent), 1)
+        self.assertIn(":focus-visible", accent[0])
+        self.assertNotIn(":hover", accent[0])
+        self.assertNotIn(".dragging", accent[0])
 
     def test_tool_bar_icons_centre_only_without_an_alert_button(self):
         # Sable adds .alert-tool (updates, tasks, warnings) to the group only

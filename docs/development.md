@@ -88,11 +88,12 @@ running app; re-check it after Sable updates.
 - **Tool bar icons are centred unless there's an alert.** Sable renders `.alert-tool` (updates, tasks,
   warnings) as the first child of `.desktop-tool-actions` only while something is pending, so
   `:not(:has(> .alert-tool))` tells the two states apart. With it the group keeps Sable's place.
-- **Resizing shows a 1px line, not the handle.** Sable fills the handle's 8px grab area with the
-  accent on hover, drag and keyboard focus. The theme drops that fill and colours the panel's own
-  border through `:has(> .resize-handle:is(…))`, so the line sits on the edge and snaps to device
-  pixels, and `.widgets-panel`, which clips half its handle, works too. The handles that aren't on a
-  panel's border (space banner, call stage, emoji board) keep Sable's look.
+- **Resizing shows no line, only the resize pointer,** as in GNOME (`paned > separator` has no hover
+  style). Sable fills every handle's 8px grab area with the accent on hover, drag and keyboard focus;
+  the theme drops the fill on hover and drag for all handles. Under keyboard focus, which has no
+  pointer to show where it is, a panel's own border turns accent through
+  `:has(> .resize-handle:focus-visible)`; that works in `.widgets-panel` too, which clips half its handle.
+  (0.4.11 showed that 1px line on hover and drag as well.)
 - **States.** Hover, active and selected are GTK's `alpha(currentColor, x)` tints, translucent so
   they read the same on every surface. Sidebar selection is neutral (10%), never the accent.
   A hovered timeline message gets libadwaita's activatable-card lift (3%) on a 12px box inset 8px,
